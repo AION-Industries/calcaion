@@ -1,15 +1,8 @@
-<p align="center">
-  <h1>Calcaion</h1>
-  <sub>Calculator &amp; mathematical toolkit · by <a href="https://github.com/AION-Industries">Aion Technologies</a></sub>
-</p>
+<p align="center"><img src="assets/header.svg" alt="CALCAION" width="100%"></p>
 
-<p align="center">
-  <a href="https://github.com/AION-Industries/calcaion/releases/latest">Download</a> ·
-  <a href="https://github.com/AION-Industries/calcaion/releases">Releases</a> ·
-  Android 8.0+
-</p>
+<p align="center"><img src="assets/chip-status.svg" alt="STATUS ACTIVE" height="30"> <img src="assets/chip-platform.svg" alt="PLATFORM ANDROID 8.0+" height="30"> <img src="assets/chip-release.svg" alt="RELEASE v1.0.0" height="30"></p>
 
-## 01 — MANIFEST
+<img src="assets/sec-01-manifest.svg" alt="01 MANIFEST" width="100%">
 
 ```text
 NAME     ::  Calcaion
@@ -21,28 +14,29 @@ RELEASE  ::  v1.0.0
 
 Calcaion is a calculator and mathematical toolkit by Aion Technologies — everyday arithmetic to graphing, in one fast app built for the phone in your pocket. This repository carries the signed releases; the app checks it for newer versions by itself.
 
-## 02 — IN HAND
+<img src="assets/sec-02-in-hand.svg" alt="02 IN HAND" width="100%">
 
-<!-- App screenshots: drop the real captures into screenshots/ as
-     calculator.png, tools.png and about.png — they appear in this table. -->
+<!-- Screenshot slots: replace the three placeholder SVGs in this table
+     with the real captures (calculator.png, tools.png, about.png) when
+     they are ready — no photo is committed yet, by owner choice. -->
 
 <table>
 <tr>
-<td width="33%" valign="top"><img src="screenshots/calculator.png" alt="Calcaion calculator" width="100%"><br><sub>Calculator</sub></td>
-<td width="33%" valign="top"><img src="screenshots/tools.png" alt="Calcaion toolkit screens" width="100%"><br><sub>Toolkit</sub></td>
-<td width="33%" valign="top"><img src="screenshots/about.png" alt="Calcaion About and updates" width="100%"><br><sub>About &amp; updates</sub></td>
+<td width="33%" valign="top"><img src="assets/shot-01-calculator.svg" alt="Calculator screenshot slot" width="100%"></td>
+<td width="33%" valign="top"><img src="assets/shot-02-toolkit.svg" alt="Toolkit screenshot slot" width="100%"></td>
+<td width="33%" valign="top"><img src="assets/shot-03-about.svg" alt="About and updates screenshot slot" width="100%"></td>
 </tr>
 </table>
 
-## 03 — ARSENAL
+<img src="assets/sec-03-arsenal.svg" alt="03 ARSENAL" width="100%">
 
 - **Everyday keypads.** Arithmetic, scientific and programmer modes with a proper history.
-- **Graphs &amp; geometry.** A graphing core with a sampler, plus shapes, angles and matrices.
+- **Graphs & geometry.** A graphing core with a sampler, plus shapes, angles and matrices.
 - **Numbers, deeply.** Statistics, probability, number theory, calculus, financial and discrete maths.
-- **Conversion &amp; time.** Units, currency, date and time, and variables — all in the toolkit.
+- **Conversion & time.** Units, currency, date and time, and variables — all in the toolkit.
 - **Honest updates.** Optional in-app updates from these Releases, verified by SHA-256 before install. Nothing updates behind your back.
 
-## 04 — GET IT
+<img src="assets/sec-04-get-it.svg" alt="04 GET IT" width="100%">
 
 1. Download `calcaion-1.0.0.apk` from [the v1.0.0 release](https://github.com/AION-Industries/calcaion/releases/tag/v1.0.0) (or the [latest release](https://github.com/AION-Industries/calcaion/releases/latest)).
 2. Open it on Android 8.0 or newer and follow the standard installer.
@@ -50,8 +44,8 @@ Calcaion is a calculator and mathematical toolkit by Aion Technologies — every
 
 Already installed? Calcaion checks these Releases for newer signed builds — from Settings → About → **Check for updates**, or automatically at most once a day.
 
-## 05 — SIGNAL
+<img src="assets/sec-05-signal.svg" alt="05 SIGNAL" width="100%">
 
 Questions, bugs or ideas: open an issue on this repository. For everything else Aion Technologies builds, visit the [organisation page](https://github.com/AION-Industries).
 
-<p align="center"><sub>Calcaion — by Aion Technologies</sub></p>
+<p align="center"><img src="assets/footer.svg" alt="End of transmission" width="100%"></p>

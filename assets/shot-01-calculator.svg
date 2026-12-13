@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="832" viewBox="0 0 480 832" role="img" aria-label="Calculator screenshot slot"><title>Calculator</title><defs>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,'SF Mono','JetBrains Mono',Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace}
+.l{font-size:9px;letter-spacing:1.8px;fill:#9d8a67}
+.s{font-size:8.5px;letter-spacing:1.4px;fill:#9d8a67}
+.t{fill:#f6ecd8}
+.b{font-weight:700}
+</style>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".04"/></pattern>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#21180a" stroke-width=".7"/></pattern>
+<linearGradient id="tg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5b942"/><stop offset="1" stop-color="#ff7a3d"/></linearGradient>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5b942" stop-opacity="0"/><stop offset=".5" stop-color="#f5b942"/><stop offset="1" stop-color="#f5b942" stop-opacity="0"/></linearGradient>
+<radialGradient id="bgglow" gradientUnits="userSpaceOnUse" cx="820" cy="130" r="320"><stop offset="0" stop-color="#f5b942" stop-opacity=".13"/><stop offset="1" stop-color="#f5b942" stop-opacity="0"/></radialGradient>
+</defs><rect x=".5" y=".5" width="479" height="831" rx="14" fill="#080604" stroke="#40300f"/><rect x="1" y="1" width="478" height="830" rx="14" fill="url(#grid)" opacity=".5"/><rect x="1" y="1" width="478" height="830" rx="14" fill="url(#scan)"/><g fill="none" stroke="#f5b942" stroke-width="1.6" stroke-linecap="square" opacity=".9"><path d="M10 30V10H30"/><path d="M450 10H470V30"/><path d="M10 802V822H30"/><path d="M450 822H470V802"/></g><text x="240" y="52" text-anchor="middle" class="l">SCREENSHOT SLOT 01</text><rect x="60" y="220" width="360" height="360" rx="10" fill="#0e0a05" stroke="#f5b942" stroke-dasharray="6 6" opacity=".95"/><g fill="none" stroke="#f5b942" stroke-width="3" opacity=".9"><path d="M200 340 L240 300 L280 340"/><circle cx="275" cy="325" r="9"/><path d="M95 545 L180 445 L250 520 L300 465 L385 545"/></g><text x="240" y="630" text-anchor="middle" font-size="20" font-weight="700" letter-spacing="1" fill="#f5b942">calculator.png</text><text x="240" y="662" text-anchor="middle" font-size="11" letter-spacing="2.4" fill="#9d8a67">DROP IMAGE HERE LATER</text><text x="240" y="700" text-anchor="middle" class="l">CALCULATOR</text><text x="240" y="790" text-anchor="middle" class="s">PLACEHOLDER — REPLACE WHEN READY</text></svg>
