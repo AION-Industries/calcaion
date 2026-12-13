@@ -16,15 +16,11 @@ Calcaion is a calculator and mathematical toolkit by Aion Technologies — every
 
 <img src="assets/sec-02-in-hand.svg" alt="02 IN HAND" width="100%">
 
-<!-- Screenshot slots: replace the three placeholder SVGs in this table
-     with the real captures (calculator.png, tools.png, about.png) when
-     they are ready — no photo is committed yet, by owner choice. -->
-
 <table>
 <tr>
-<td width="33%" valign="top"><img src="assets/shot-01-calculator.svg" alt="Calculator screenshot slot" width="100%"></td>
-<td width="33%" valign="top"><img src="assets/shot-02-toolkit.svg" alt="Toolkit screenshot slot" width="100%"></td>
-<td width="33%" valign="top"><img src="assets/shot-03-about.svg" alt="About and updates screenshot slot" width="100%"></td>
+<td width="33%" valign="top"><img src="screenshots/calculator.jpg" alt="Calculator" width="100%"></td>
+<td width="33%" valign="top"><img src="screenshots/matrix.jpg" alt="Matrix" width="100%"></td>
+<td width="33%" valign="top"><img src="screenshots/more.jpg" alt="More" width="100%"></td>
 </tr>
 </table>
 
