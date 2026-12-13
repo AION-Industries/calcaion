@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/header.svg" alt="CALCAION" width="100%"></p>
+<p align="center"><a href="https://github.com/AION-Industries/calcaion"><img src="assets/header.svg" alt="CALCAION" width="100%"></a></p>
 
-<p align="center"><img src="assets/chip-status.svg" alt="STATUS ACTIVE" height="30"> <img src="assets/chip-platform.svg" alt="PLATFORM ANDROID + WINDOWS" height="30"> <img src="assets/chip-release.svg" alt="RELEASE v1.0.0" height="30"></p>
+<p align="center"><a href="https://github.com/AION-Industries/calcaion"><img src="assets/chip-status.svg" alt="STATUS ACTIVE" height="30"></a> <a href="https://github.com/AION-Industries/calcaion/releases/latest"><img src="assets/chip-platform.svg" alt="PLATFORM ANDROID + WINDOWS" height="30"></a> <a href="https://github.com/AION-Industries/calcaion/releases/tag/v1.0.0"><img src="assets/chip-release.svg" alt="RELEASE v1.0.0" height="30"></a></p>
 
 <img src="assets/sec-01-manifest.svg" alt="01 MANIFEST" width="100%">
 
@@ -14,13 +14,15 @@ RELEASE  ::  Android v1.0.0 · Windows win-v1.0.0
 
 Calcaion is a calculator and mathematical toolkit by Aion Technologies — everyday arithmetic to graphing, in one fast app built for the phone in your pocket, with a **Windows desktop version** too. This repository carries the signed releases for both platforms; each app checks its own channel for newer versions by itself, so the Android and Windows updates never cross.
 
+**Source, open.** Both editions' source lives here too — `android/` and `windows/` under the MIT licence (see `LICENSE`), with third-party notices in `THIRD-PARTY-NOTICES.md`. Signing keys are never published, and the Windows build uses the commercial Guna UI2 controls, so building it needs your own Guna licence.
+
 <img src="assets/sec-02-in-hand.svg" alt="02 IN HAND" width="100%">
 
 <table>
 <tr>
-<td width="33%" valign="top"><img src="screenshots/calculator.jpg" alt="Calculator" width="100%"></td>
-<td width="33%" valign="top"><img src="screenshots/matrix.jpg" alt="Matrix" width="100%"></td>
-<td width="33%" valign="top"><img src="screenshots/more.jpg" alt="More" width="100%"></td>
+<td width="33%" valign="top"><a href="screenshots/calculator.jpg"><img src="screenshots/calculator.jpg" alt="Calculator" width="100%"></a></td>
+<td width="33%" valign="top"><a href="screenshots/matrix.jpg"><img src="screenshots/matrix.jpg" alt="Matrix" width="100%"></a></td>
+<td width="33%" valign="top"><a href="screenshots/more.jpg"><img src="screenshots/more.jpg" alt="More" width="100%"></a></td>
 </tr>
 </table>
 
@@ -54,4 +56,4 @@ The Windows app updates through its own `win-v*` channel (Settings → **Check f
 
 Questions, bugs or ideas: open an issue on this repository. For everything else Aion Technologies builds, visit the [organisation page](https://github.com/AION-Industries).
 
-<p align="center"><img src="assets/footer.svg" alt="End of transmission" width="100%"></p>
+<p align="center"><a href="https://github.com/AION-Industries"><img src="assets/footer.svg" alt="End of transmission" width="100%"></a></p>

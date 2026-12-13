@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+local.properties
+
+# IDE
+.idea/
+*.iml
+.kotlin/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# opencode / agents
+.ua/
+.superpowers/
+.opencode/
+
+# Release signing — the keystore and its passwords never enter git
+keys/
+keystore.properties
+*.jks
+*.keystore
+*.key
+*.apk
+*.sha256
+*.aab

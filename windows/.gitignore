@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+*.user
+*.pubxml.user
+*.Backup.tmp
