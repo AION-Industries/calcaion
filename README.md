@@ -20,9 +20,9 @@ Calcaion is a calculator and mathematical toolkit by Aion Technologies — every
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="screenshots/calculator.jpg"><img src="screenshots/calculator.jpg" alt="Calculator" width="100%"></a></td>
-<td width="33%" valign="top"><a href="screenshots/matrix.jpg"><img src="screenshots/matrix.jpg" alt="Matrix" width="100%"></a></td>
-<td width="33%" valign="top"><a href="screenshots/more.jpg"><img src="screenshots/more.jpg" alt="More" width="100%"></a></td>
+<td width="33%" valign="top"><a href="screenshots/calculator.jpg"><img src="assets/shot-01-calculator.svg" alt="Calcaion scientific calculator screen" width="100%"></a></td>
+<td width="33%" valign="top"><a href="screenshots/matrix.jpg"><img src="assets/shot-02-matrix.svg" alt="Calcaion matrix tools screen" width="100%"></a></td>
+<td width="33%" valign="top"><a href="screenshots/more.jpg"><img src="assets/shot-03-more.svg" alt="Calcaion more menu with solver and calculus tools" width="100%"></a></td>
 </tr>
 </table>
 
