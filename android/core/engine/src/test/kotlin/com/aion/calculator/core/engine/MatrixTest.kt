@@ -286,7 +286,14 @@ class MatrixTest {
         // The complex sweep in ComplexTest proves the adapter for Complex; this is the same proof
         // for Matrix. The value-aware names are excluded because they answer or refuse by design,
         // and the matrix family (batch 3) is excluded because a matrix is exactly what it accepts.
-        val valueAware = setOf("abs", "re", "im", "conj", "arg", "ln", "log", "log2", "logb", "exp")
+        // `log_b` stands beside `logb`: the alias shares its entry, value-aware body and all.
+        val valueAware = setOf("abs", "re", "im", "conj", "arg", "ln", "log", "log2", "logb", "log_b", "exp")
+        // An alias is the same entry under a second name, so its refusal carries the canonical
+        // name the entry was registered with — `arcsin([[1]])` refuses as `asin`.
+        val aliases = mapOf(
+            "arcsin" to "asin", "arccos" to "acos", "arctan" to "atan", "arccot" to "acot",
+            "arcsinh" to "asinh", "arccosh" to "acosh", "arctanh" to "atanh", "log_b" to "logb",
+        )
         val matrixGated = setOf("transpose", "det", "inv", "trace", "rank", "rref", "lu", "solve", "eig")
         val table = mutableMapOf<String, FunctionEntry>()
         FunctionRegistry.install(table, EvalContext())
@@ -295,7 +302,7 @@ class MatrixTest {
             val args = List(maxOf(entry.minArgs, 1)) { "[[1]]" }.joinToString(",")
             assertEquals(
                 "the scalar registration '$name' should refuse a matrix argument by name",
-                ExpressionError.Domain(name, "a matrix or complex value"),
+                ExpressionError.Domain(aliases[name] ?: name, "a matrix or complex value"),
                 failWith("$name($args)"),
             )
         }

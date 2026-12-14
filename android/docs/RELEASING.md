@@ -11,9 +11,9 @@ check. A release done from memory is how keys get lost.
 
 Verified against source when this doc was written; re-verify before each release.
 
-- `app/build.gradle.kts`, `defaultConfig`: `versionCode = 1`, `versionName = "1.0.0"`. The
-  first public release, `v1.0.0`, therefore needs **no bump**. Every later release bumps
-  both together (step 2), and the GitHub tag is `v<versionName>`.
+- `app/build.gradle.kts`, `defaultConfig`: `versionCode = 2`, `versionName = "1.0.1"`. The
+  first public release, `v1.0.0`, needed **no bump**; every later release bumps both together
+  (step 2), and the GitHub tag is `v<versionName>`.
 - Release assets, exactly two per release: `calcaion-<versionName>.apk` and its sidecar
   `calcaion-<versionName>.apk.sha256`. The build produces `app-release.apk`; the published
   asset is a renamed copy of it, because GitHub names an asset by the basename of the file

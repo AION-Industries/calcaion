@@ -267,7 +267,15 @@ class ComplexTest {
         // that did not ask to be value-aware meets `i` and answers Domain carrying its own name.
         // The value-aware names are excluded because they answer — abs, the four about functions,
         // and the five logarithms/exponential, which promote or branch.
-        val valueAware = setOf("abs", "re", "im", "conj", "arg", "ln", "log", "log2", "logb", "exp")
+        // `log_b` stands beside `logb`: the alias shares its entry, value-aware body and all.
+        val valueAware = setOf("abs", "re", "im", "conj", "arg", "ln", "log", "log2", "logb", "log_b", "exp")
+        // An alias is the same entry under a second name, so its refusal carries the canonical
+        // name the entry was registered with — `arcsin(i)` refuses as `asin`, which is the one
+        // entry answering to both spellings.
+        val aliases = mapOf(
+            "arcsin" to "asin", "arccos" to "acos", "arctan" to "atan", "arccot" to "acot",
+            "arcsinh" to "asinh", "arccosh" to "acosh", "arctanh" to "atanh", "log_b" to "logb",
+        )
         // The matrix family (batch 3) refuses a complex argument with the *shape* in the reason,
         // not the adapter's sentence — asserted separately right after the loop.
         val matrixGated = setOf("transpose", "det", "inv", "trace", "rank", "rref", "lu", "solve", "eig")
@@ -280,7 +288,7 @@ class ComplexTest {
             val error = failWith("$name($args)")
             assertEquals(
                 "the scalar registration '$name' should refuse a complex argument by name",
-                ExpressionError.Domain(name, "a matrix or complex value"),
+                ExpressionError.Domain(aliases[name] ?: name, "a matrix or complex value"),
                 error,
             )
         }

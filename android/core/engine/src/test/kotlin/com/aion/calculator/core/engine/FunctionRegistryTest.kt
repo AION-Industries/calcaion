@@ -32,7 +32,7 @@ class FunctionRegistryTest {
     // old name, "exactly the functions of the spec", claimed something false about a set it otherwise
     // pinned perfectly. A count alone would not catch a rename, and the doc `forEach` passes vacuously.
     @Test
-    fun `the registry holds exactly fifty eight function names`() {
+    fun `the registry holds exactly sixty six function names`() {
         assertEquals(
             setOf(
                 "sin", "cos", "tan", "cot", "sec", "csc",
@@ -47,6 +47,11 @@ class FunctionRegistryTest {
                 "re", "im", "conj", "arg",
                 // Phase 3 batch 3: the ten-name matrix reduction family (§7.1).
                 "transpose", "det", "inv", "trace", "rank", "rref", "lu", "identity", "zeros", "solve", "eig",
+                // The monitor's own spellings: the keypad writes the caption it is drawn with
+                // (`arcsin(`, `log_b(`), so the registry answers to that name as an alias of the
+                // same entry — eight names, eight entries already counted above, no new functions.
+                "arcsin", "arccos", "arctan", "arccot",
+                "arcsinh", "arccosh", "arctanh", "log_b",
             ),
             registry().keys,
         )

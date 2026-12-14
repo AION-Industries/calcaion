@@ -309,6 +309,27 @@ internal object FunctionRegistry {
         two("npr", "how many ways to arrange the second of the first") { n, r ->
             DecimalMath.nPr(toWhole("npr", n), toWhole("npr", r))
         }
+
+        // ---- the monitor's own spellings -----------------------------------
+        // **The keypad writes the caption it is drawn with, and the engine answers to that
+        // spelling as well as to its own.** `arcsin(` is what the `arcsin` key puts on the line
+        // and `asin(` is this table's name for the same function; `log_b(` carries the underscore
+        // of its caption where `logb(` has none. An alias is the *same entry* under a second
+        // name — one body, one arity, one domain rule — copied after every registration above,
+        // so the two spellings cannot drift into two functions that happen to agree today.
+        // `SymbolFunctionAliasTest` holds each pair to the same answer.
+        for ((alias, name) in listOf(
+            "arcsin" to "asin",
+            "arccos" to "acos",
+            "arctan" to "atan",
+            "arccot" to "acot",
+            "arcsinh" to "asinh",
+            "arccosh" to "acosh",
+            "arctanh" to "atanh",
+            "log_b" to "logb",
+        )) {
+            into[alias] = into.getValue(name)
+        }
     }
 
     /**

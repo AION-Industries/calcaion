@@ -5,8 +5,8 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
@@ -211,10 +211,13 @@ internal fun ExpressionEditor(
                 // of a calculator needs.
                 .offset { IntOffset(caretX.roundToInt(), 0) }
                 .width(AION_CARET_WIDTH)
-                // **`fillMaxHeight()` and not the 48dp floor**, so the caret is as tall as the line it
-                // sits in whatever height that line turns out to be — a floor here would pin it to 48dp
-                // from the top and leave it short on a taller display panel.
-                .fillMaxHeight()
+                // **As tall as the measured line, and no taller.** A fill-to-parent height here took
+                // the whole `BoxWithConstraints` height — during the edit-mode swap that box is measured
+                // against the panel's incoming constraints, so the caret's own height is what grew the
+                // panel and the keyboard area came up over the keypad with it. The measured text height
+                // is the line the caret sits in, in whatever panel the line turns out to live in, and it
+                // cannot grow anything: it is a height the `Text` beside it already asked for.
+                .height(with(density) { layout.size.height.toDp() })
                 .background(caretColor),
         )
     }

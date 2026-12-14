@@ -68,6 +68,13 @@ internal class Tokenizer(private val source: String) {
         val c = source[pos]
         return when {
             (c in '0'..'9') || c == '.' -> Token.Num(scanNumber(), start)
+            // **The root glyph is an identifier of one character, spelled `sqrt` for the parser.**
+            // `√` (U+221A) is a math symbol rather than a letter, so `isIdentStart` refuses it and
+            // `scanIdent` would never start here; the keypad inserts the glyph the user pressed, so
+            // the lexer reads that one glyph as the one function name it stands for. A single
+            // character rather than a scan: nothing can follow `√` inside a name, because the glyph
+            // *is* the name, and the `(` of its call is the next token either way.
+            c == '√' -> { pos++; Token.Ident("sqrt", start) }
             isIdentStart(c) -> Token.Ident(scanIdent(), start)
             c == '(' -> { pos++; Token.LParen(start) }
             c == ')' -> { pos++; Token.RParen(start) }

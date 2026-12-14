@@ -383,6 +383,18 @@ class ScreenWiringTest {
             2,
             Regex("""AION_EXPRESSION_TOUCH_TARGET""").findAll(editor).count(),
         )
+        assertTrue(
+            "and the caret must not fill the editor's height: inside a BoxWithConstraints a "
+                + "fillMaxHeight caret is measured against the panel's incoming constraints, so its "
+                + "own height is what grew the panel over the keypad on the tap that opened edit mode "
+                + "- the reported expansion. The caret is as tall as the line it sits in and no taller",
+            !editor.contains(".fillMaxHeight()"),
+        )
+        assertNotNull(
+            "and that height must come from the measured text, because the layout beside it is the "
+                + "one measurement already made for the caret's own column",
+            editor.lineContainingAll(".height(", "layout.size.height"),
+        )
         assertNotNull(
             "and back must leave edit mode: the field's own onDone left with the keyboard, so this " +
                 "handler is the only exit edit mode has",

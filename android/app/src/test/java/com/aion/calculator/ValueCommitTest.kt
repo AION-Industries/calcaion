@@ -116,7 +116,7 @@ class ValueCommitTest {
         val core = core()
         var state = CalculatorUiState()
         // 2 then the editor's literal: the multiply rule applies by the character before the
-        // caret, exactly as `2` then `√` composes `2*sqrt(`.
+        // caret, exactly as `2` then `√` composes `2*√(`.
         state = core.reduce(state, CalculatorAction.InsertKey(com.aion.calculator.core.CalculatorKey.DIGIT_2)).state
         state = core.reduce(state, CalculatorAction.InsertText("[[1,2],[3,4]]")).state
         assertEquals("2*[[1,2],[3,4]]", state.expression)

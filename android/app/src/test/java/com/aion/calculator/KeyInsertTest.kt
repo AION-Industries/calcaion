@@ -149,16 +149,15 @@ class KeyInsertTest {
     }
 
     @Test
-    fun `a postfix key after a sum opens an argument list the engine will refuse`() {
-        // **A known surprise rather than a documented one, and these two assertions are what make it
-        // known.** `2+3` then `x²` composes `2+3*square(` and the ghost closes it to `2+3*square()`,
-        // which the engine rejects with "square needs 1 argument(s), got 0"; `!` is the same shape
-        // and reports "factorial needs 1 argument(s), got 0". **The multiply is right — that is
-        // [beginsOperand] doing its job — and the consequence is a red expression the user did not
-        // cause**, so the fix, if there ever is one, is in what these two keys insert and not in the
-        // rule. The inserts are design spec D9's and do not move; this holds the composition instead.
-        assertEquals(Edit("2+3*square(", 11), insertKeyFor("2+3", 3, CalculatorKey.POWER_TWO))
-        assertEquals(Edit("2+3*factorial(", 14), insertKeyFor("2+3", 3, CalculatorKey.FACTORIAL))
+    fun `a postfix key after a sum binds to the term it follows`() {
+        // **Postfixes, as the glyphs are drawn.** `2+3` then `x²` is `2+3²` — the superscript binds
+        // to the `3`, which is what a superscript means — and `!` the same: `2+3!`. These keys used
+        // to insert `square(`/`factorial(` and open an argument list nothing was typed into, which
+        // the engine refused with an arity error the user did not cause, and the monitor spelled the
+        // function's name where the glyph pressed was. `beginsOperand` answers `false` for both now,
+        // for the same reason it does for `PERCENT`: they continue the term to their left.
+        assertEquals(Edit("2+3²", 4), insertKeyFor("2+3", 3, CalculatorKey.POWER_TWO))
+        assertEquals(Edit("2+3!", 4), insertKeyFor("2+3", 3, CalculatorKey.FACTORIAL))
     }
 
     @Test
@@ -171,9 +170,9 @@ class KeyInsertTest {
 
     @Test
     fun `a function after a closed paren is given a multiply`() {
-        // `(1+2)sqrt(` is a primary followed by an identifier, so `parseBinary` stops on it. Eleven
-        // characters, caret at eleven.
-        assertEquals(Edit("(1+2)*sqrt(", 11), insertKeyFor("(1+2)", 5, CalculatorKey.SQUARE_ROOT))
+        // `(1+2)√(` is a primary followed by an identifier, so `parseBinary` stops on it. Eight
+        // characters, caret at eight.
+        assertEquals(Edit("(1+2)*√(", 8), insertKeyFor("(1+2)", 5, CalculatorKey.SQUARE_ROOT))
     }
 
     @Test
@@ -278,10 +277,11 @@ class KeyInsertTest {
         //
         // **The groups below are the three branches of [beginsOperand] itself, not three guesses
         // about them**, and every row was read off that `when` and then checked back against it.
-        // Twenty-four rows get a `*` and they are exactly the twenty-four keys [beginsOperand] names
-        // in its `true` branch: none of them inserts a single ASCII digit, so the number-continuation
-        // term cannot cancel any of them. Nine rows append plainly and are the nine keys its `false`
-        // branch names that insert at all. Four rows return the expression untouched and are its other
+        // Twenty-six rows get a `*` and they are exactly the twenty-six named keys [beginsOperand]
+        // puts in its `true` branch: none of them inserts a single ASCII digit, so the
+        // number-continuation term cannot cancel any of them. Eleven rows append plainly and are the
+        // eleven keys its `false` branch
+        // names that insert at all. Four rows return the expression untouched and are its other
         // four, the keys that are not `INSERT` and so never reach the rule. The ten digits are the
         // remaining ten, and they are the only rows where the continuation term is what withholds the
         // `*` — `beginsOperand` answers `true` for every one of them.
@@ -290,41 +290,39 @@ class KeyInsertTest {
         // `2(-`, and `beginsOperand` has to say `true` for it because `(-` opens a value — a `false`
         // there composes `2(-`, which `parseBinary` stops on and `parse` rejects. `RECIPROCAL` is
         // `2^(-1)` rather than `2*^(-1)`: it *binds to the term on its left*, exactly as `POWER` does.
-        // **`ABSOLUTE_VALUE` is the third and it is new: `|x|` reads as a character that *ends* a value
-        // and `abs(` is a call that opens one, so the rule reads the insert and is right for the
-        // reason the caption never could.**
+        // **`ABSOLUTE_VALUE` is the third: an opening `|` begins a value, so after `2` the row is
+        // `2*|`; the closing press is the parity guard's, exercised in `FunctionScopeAndSymbolsTest`
+        // where the pipe count is odd and no multiply may precede it.**
         val expected = mapOf(
-            // [beginsOperand]'s `true` branch, twenty-four keys, and every one of them gets the `*`.
+            // [beginsOperand]'s `true` branch, twenty-six keys, and every one of them gets the `*`.
             CalculatorKey.CHANGE_SIGN to Edit("2*(-", 4),
             CalculatorKey.SINE to Edit("2*sin(", 6),
             CalculatorKey.COSINE to Edit("2*cos(", 6),
             CalculatorKey.TANGENT to Edit("2*tan(", 6),
             CalculatorKey.LOG_BASE_TEN to Edit("2*log(", 6),
             CalculatorKey.NATURAL_LOG to Edit("2*ln(", 5),
-            CalculatorKey.SQUARE_ROOT to Edit("2*sqrt(", 7),
-            CalculatorKey.POWER_TWO to Edit("2*square(", 9),
-            CalculatorKey.FACTORIAL to Edit("2*factorial(", 12),
+            CalculatorKey.SQUARE_ROOT to Edit("2*√(", 4),
             CalculatorKey.PI to Edit("2*π", 3),
             CalculatorKey.EULER to Edit("2*e", 3),
-            CalculatorKey.TEN_TO_THE_X to Edit("2*pow(10,", 9),
+            CalculatorKey.TEN_TO_THE_X to Edit("2*10^", 5),
             CalculatorKey.COTANGENT to Edit("2*cot(", 6),
             CalculatorKey.SECANT to Edit("2*sec(", 6),
             CalculatorKey.COSECANT to Edit("2*csc(", 6),
             CalculatorKey.SINH to Edit("2*sinh(", 7),
             CalculatorKey.COSH to Edit("2*cosh(", 7),
             CalculatorKey.TANH to Edit("2*tanh(", 7),
-            CalculatorKey.ARCSINE to Edit("2*asin(", 7),
-            CalculatorKey.ARCCOSINE to Edit("2*acos(", 7),
-            CalculatorKey.ARCTANGENT to Edit("2*atan(", 7),
-            CalculatorKey.ARCCOTANGENT to Edit("2*acot(", 7),
-            CalculatorKey.ABSOLUTE_VALUE to Edit("2*abs(", 6),
+            CalculatorKey.ARCSINE to Edit("2*arcsin(", 9),
+            CalculatorKey.ARCCOSINE to Edit("2*arccos(", 9),
+            CalculatorKey.ARCTANGENT to Edit("2*arctan(", 9),
+            CalculatorKey.ARCCOTANGENT to Edit("2*arccot(", 9),
+            CalculatorKey.ABSOLUTE_VALUE to Edit("2*|", 3),
             // **The second layer's fourth row, and the four keys that took the implicit multiply with
-            // it.** `logb(` is the two-argument call among them and the rule has to be about the name
+            // it.** `log_b(` is the two-argument call among them and the rule has to be about the name
             // rather than the bracket, so the table is what holds that rather than the rule's prose.
-            CalculatorKey.LOG_BASE to Edit("2*logb(", 7),
-            CalculatorKey.ARCSINH to Edit("2*asinh(", 8),
-            CalculatorKey.ARCCOSH to Edit("2*acosh(", 8),
-            CalculatorKey.ARCTANH to Edit("2*atanh(", 8),
+            CalculatorKey.LOG_BASE to Edit("2*log_b(", 8),
+            CalculatorKey.ARCSINH to Edit("2*arcsinh(", 10),
+            CalculatorKey.ARCCOSH to Edit("2*arccosh(", 10),
+            CalculatorKey.ARCTANH to Edit("2*arctanh(", 10),
             CalculatorKey.OPEN_PAREN to Edit("2*(", 3),
             // The ten digits: `beginsOperand` is `true` for all ten, and the continuation term is
             // what answers no, because `2` then `7` is twenty-seven and `2*7` is fourteen.
@@ -338,7 +336,11 @@ class KeyInsertTest {
             CalculatorKey.DIGIT_7 to Edit("27", 2),
             CalculatorKey.DIGIT_8 to Edit("28", 2),
             CalculatorKey.DIGIT_9 to Edit("29", 2),
-            // [beginsOperand]'s `false` branch, the nine of its thirteen that insert at all.
+            // [beginsOperand]'s `false` branch, the eleven of its fifteen that insert at all.
+            // `POWER_TWO` and `FACTORIAL` are the two that moved here: postfixes now, they append to
+            // the term before them exactly as `PERCENT` does, with no multiply in front.
+            CalculatorKey.POWER_TWO to Edit("2²", 2),
+            CalculatorKey.FACTORIAL to Edit("2!", 2),
             CalculatorKey.DECIMAL to Edit("2.", 2),
             CalculatorKey.ADD to Edit("2+", 2),
             CalculatorKey.SUBTRACT to Edit("2-", 2),

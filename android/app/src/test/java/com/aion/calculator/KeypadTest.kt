@@ -95,9 +95,9 @@ class KeypadTest {
         }
 
         // **Functions that open a value, and the text rule is wrong about every one of them.** It
-        // reads `sin(`, `sqrt(` and `(` as "the previous term already ends in a call", so it answers
-        // `false` where the answer is `true`. `2` then `√` is `2*sqrt(` and evaluates; the `false`
-        // reading makes it `2sqrt(`, which does not parse at all — `parseBinary` returns its left
+        // reads `sin(`, `√(` and `(` as "the previous term already ends in a call", so it answers
+        // `false` where the answer is `true`. `2` then `√` is `2*√(` and evaluates; the `false`
+        // reading makes it `2√(`, which does not parse at all — `parseBinary` returns its left
         // operand as soon as `peek()` is not a `Token.Op`, so the parse stops on the identifier and
         // then throws "end of expression".
         for (key in listOf(CalculatorKey.SINE, CalculatorKey.SQUARE_ROOT, CalculatorKey.OPEN_PAREN)) {
@@ -215,7 +215,7 @@ class KeypadTest {
         // not one of `KeySpec`'s four values, so the sixth test passes with either text in place.
         // That is why this is a test of its own rather than another assertion in that one.
         //
-        // **`logb(1024, 2)` is `10` and `log(1024)` is not**, so the two texts are two different
+        // **`log_b(1024, 2)` is `10` and `log(1024)` is not**, so the two texts are two different
         // functions rather than two names for one — which is what makes the pair worth holding apart
         // and not merely unequal.
         val inserters = CalculatorKey.entries.filter { it.kind == CalculatorKeyKind.INSERT }
@@ -297,7 +297,7 @@ class KeypadTest {
         // replacing with a failing build.
         //
         // **The assertion is on the *kind* of failure rather than on success, and that is what makes one
-        // argument enough for all of them.** `atanh(2)` is a domain error and `logb(2)` is an arity error,
+        // argument enough for all of them.** `arctanh(2)` is a domain error and `log_b(2)` is an arity error,
         // so a test demanding a value would be demanding the wrong thing from two keys that are working
         // correctly. **What must never happen is `UnknownIdentifier`**, which is the engine's answer for a
         // name it does not have — and that is a failure no argument can turn into anything else.

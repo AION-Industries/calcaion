@@ -35,21 +35,21 @@ import com.aion.calculator.designsystem.components.KeyRole
  *    draft had the core bind `pi` and `e`, which was wrong twice — `e` is already a constant, and
  *    binding it would have overwritten the engine's deliberate truncation to thirty-five places.
 * 3. **[LOG_BASE] is back, and its return is a ruling rather than a re-invention.** The key reads
- *    `log_b`, inserts the engine's `logb(value, base)`, and `KeypadTest` holds its insert text apart
+ *    `log_b`, inserts its own caption's call `log_b(value, base)` — which the engine registers as an alias of `logb` — and `KeypadTest` holds its insert text apart
  *    from `log`'s because they once matched byte for byte. **It was deleted from this enum for one
  *    task, and that deletion is the one thing here a person did not ask for:** the second layer had
  *    twelve cells, the user's list filled every one of them, and a key the user had not asked for was
  *    the one that paid. **The layer is four rows of four again, `log_b` is the first cell of the row
  *    that was added, and the engine's `logb` — which `LogBaseTest` has always pinned — has a key
  *    again.**
- * 4. **The caption says `arc` and the insert says `as`.** `arcsin` is the user's word and `asin(` is
- *    the engine's; a key captioned `arcsin` inserting `arcsin(` would need an engine alias named
- *    `arcsin`, and `Parser.parseCall` folds the name to lower case before the registry sees it, so
- *    the alias would have to be registered too. **The same split carries the three inverse hyperbolics**
- *    — `arcsinh` inserts `asinh(`, `arccosh` inserts `acosh(`, `arctanh` inserts `atanh(` — because the
- *    registry has one name per function. **`KeypadTest`'s "no two keys insert the same text" is
- *    what holds all seven apart**, and it is the reason [ABSOLUTE_VALUE] inserts `abs(` rather
- *    than `|`: the pipe would be a second spelling of one function.
+ * 4. **The caption is what the key inserts, glyphs included.** A person pressed `√` and read
+ *    `sqrt(` back off the monitor, pressed `x²` and read `square(` — so the line now carries what
+ *    the finger pressed: `√(` opens the call the tokenizer reads as `sqrt`, `²` and `!` are the
+ *    engine's own postfixes, `10^` is the power operator, `|` is the pipe the parser reads as an
+ *    absolute value, and the seven `arc…` keys insert the `arc…` spellings their captions carry,
+ *    which the registry answers as aliases of `asin` and its kin. **One spelling per key is still
+ *    the rule `KeypadTest` holds** — the monitor's spelling and the registry's shorter name are
+ *    two names for one entry, not two keys doing one job.
  */
 internal enum class CalculatorKeyKind {
     /**
@@ -180,9 +180,12 @@ internal enum class CalculatorKey(
     ),
 
     // ---- the scientific block --------------------------------------------
-    // A function's label is the symbol and its insert text is the call, and those differ for every
-    // one of them — `√` inserts `sqrt(`, `x²` inserts `square(`, `!` inserts `factorial(`. That
-    // difference is deliberate; [beginsOperand] is where it is load-bearing.
+    // A function's label is the symbol and its insert text is that symbol's own spelling —
+    // `√(` for the root, `²` and `!` as the postfixes they are drawn as, `10^` for ten-to-the-x,
+    // `|` for the absolute value — because the monitor shows the model text verbatim and a person
+    // reads back what they pressed. The engine answers to every one of those spellings;
+    // [beginsOperand] is where the split between a call that opens a value and a postfix that
+    // continues one is load-bearing.
     SINE("sin", "sine", KeyRole.FUNCTION, insert = "sin("),
     COSINE("cos", "cosine", KeyRole.FUNCTION, insert = "cos("),
     TANGENT("tan", "tangent", KeyRole.FUNCTION, insert = "tan("),
@@ -194,23 +197,21 @@ internal enum class CalculatorKey(
     // captions alone — see the report.
     LOG_BASE_TEN("log", "logarithm", KeyRole.FUNCTION, insert = "log("),
     NATURAL_LOG("ln", "natural logarithm", KeyRole.FUNCTION, insert = "ln("),
-    SQUARE_ROOT("√", "square root", KeyRole.FUNCTION, insert = "sqrt("),
-    // **`x²` after an operator is an arity error, and the caption is not what stops it.** `2+3` then
-    // `x²` composes `2+3*square(` — the multiply is [beginsOperand]'s, and correct — and the ghost
-    // closes it to `2+3*square()`, which the engine rejects with "square needs 1 argument(s), got 0".
-    // **So the consequence is a red expression the user did not cause and cannot see the cause of,
-    // not a wrong number.** The insert and the caption are D9's and neither moves; `KeyInsertTest`
-    // pins the composition so the surprise is a known one rather than an undocumented one.
-    POWER_TWO("x²", "square", KeyRole.FUNCTION, insert = "square("),
-    // **`!` is the same shape of surprise as `x²` and for the same reason**: `2+3` then `!` composes
-    // `2+3*factorial(` and the ghost makes it `2+3*factorial()`, which the engine rejects with
-    // "factorial needs 1 argument(s), got 0". **The engine's own `Ops.SQUARED` and `Ops.BANG` are
-    // postfixes, so `2+3²` would have worked** — this key inserts the call, not the glyph, because a
-    // call is what the design system's caption names and what every other key in this block inserts.
-    FACTORIAL("!", "factorial", KeyRole.FUNCTION, insert = "factorial("),
+    SQUARE_ROOT("√", "square root", KeyRole.FUNCTION, insert = "√("),
+    // **`x²` is a postfix, as it is drawn.** `5` then `x²` is `5²`, and `2+3` then `x²` is `2+3²` —
+    // the superscript binds to the term it follows, which is what a superscript means. The engine's
+    // own `Ops.SQUARED` has read the glyph as a postfix all along; spelling it `square(` instead
+    // opened an argument list the finger never intended and read the function's name back off the
+    // monitor in place of the glyph that was pressed.
+    POWER_TWO("x²", "square", KeyRole.FUNCTION, insert = "²"),
+    // **`!` is the same postfix in the same way**: `5!`, and `2+3!` binds to the `3`. `Ops.BANG`
+    // is the tokenizer's own token for the glyph, so the key inserts the glyph and nothing opens.
+    FACTORIAL("!", "factorial", KeyRole.FUNCTION, insert = "!"),
 
     // **A grouping bracket, and it is the one place a `(` is not a call.** `√` ends in `(` because
-    // `sqrt(` is a function call; a bare `(` is the user opening an argument list of their own.
+    // `√(` is a function call; a bare `(` is the user opening an argument list of their own — and
+    // the ghost treats the two differently, closing a call after its first value and a bare bracket
+    // at the caret.
     OPEN_PAREN("(", "open bracket", KeyRole.FUNCTION, insert = "("),
     CLOSE_PAREN(")", "close bracket", KeyRole.FUNCTION, insert = ")"),
 
@@ -220,18 +221,15 @@ internal enum class CalculatorKey(
     // begin an operand.
     RECIPROCAL("x⁻¹", "reciprocal", KeyRole.FUNCTION, insert = "^(-1)"),
 
-    // `pow(10,` and not `10^(`, and the reason is the comma. **The engine's `pow` takes two
-    // arguments**, so `pow(10,` opens a call with one supplied and one to come, and the ghost's
-    // closing bracket plus a typed `)` completes it: `2` then `10ˣ` composes `pow(10,2)` and answers
-    // `100`. **`10^(` would compose `10^(2)`, which is also `100`, so the two agree on a small
-    // argument and differ on none this app can type** — what `10^(` cannot do is read as a *function*
-    // call, and this is the one key on the panel a user reaches for by name. `DecimalMath.pow` is the
-    // same function `x^y` composes, so the two keys agree about the arithmetic.
+    // **`10^`, the operator as drawn.** Empty base, `2` then `10ˣ` is `2*10^2` = 200 — the `10^`
+    // continues the new operand it opens, and the exponent is whatever follows. It was spelled
+    // `pow(10,` once, which read the function's name back off the monitor and, worse, took the
+    // second argument as the whole rest of the expression: `10^2+1` is `101`, never `pow(10,2+1)`.
     //
     // **The description names the argument rather than the glyph**, which §4.10 requires and which this
     // key needs more than most: `10ˣ` read aloud is a digit and a letterform, and "ten to the power of
     // the argument" is what pressing it does.
-    TEN_TO_THE_X("10ˣ", "ten to the power of the argument", KeyRole.FUNCTION, insert = "pow(10,"),
+    TEN_TO_THE_X("10ˣ", "ten to the power of the argument", KeyRole.FUNCTION, insert = "10^"),
 
     // The constants are keys like any other, and they insert the symbols the engine is keyed by.
     // **`insert pi` rather than `pi`, and it is the design system's word for this glyph.**
@@ -265,29 +263,27 @@ internal enum class CalculatorKey(
     SINH("sinh", "hyperbolic sine", KeyRole.FUNCTION, insert = "sinh("),
     COSH("cosh", "hyperbolic cosine", KeyRole.FUNCTION, insert = "cosh("),
     TANH("tanh", "hyperbolic tangent", KeyRole.FUNCTION, insert = "tanh("),
-    // **The caption says `arc` and the insert says `as`.** The engine registers one name per function
-    // — `asin`, `acos`, `atan`, `acot` — and a key captioned `arcsin` inserting `arcsin(` would need an
-    // engine alias that does not exist. **The caption is the user's word and the insert is the engine's,
-    // and `KeypadTest` holds every key's insert text distinct** so a second key cannot quietly take
-    // another's function over. **The same split carries the three inverse hyperbolics below**, which is
-    // why those are `asinh(`/`acosh(`/`atanh(` rather than the `arc…` their captions spell.
-    ARCSINE("arcsin", "inverse sine", KeyRole.FUNCTION, insert = "asin("),
-    ARCCOSINE("arccos", "inverse cosine", KeyRole.FUNCTION, insert = "acos("),
-    ARCTANGENT("arctan", "inverse tangent", KeyRole.FUNCTION, insert = "atan("),
-    ARCCOTANGENT("arccot", "inverse cotangent", KeyRole.FUNCTION, insert = "acot("),
-    // **`abs(` and not the pipe form.** `Parser.parsePrimary` already reads `|expr|` as `abs(expr)` and
-    // the tokenizer scans `|` as its own token, so `|x|` would work — but it composes a *different* text
-    // from the same function, and `KeypadTest`'s "no two keys insert the same text" is a test about one
-    // function having exactly one spelling in this app. **The caption is the pipe and the insert is the
-    // call**, which is the same caption-insert split every other function key in this file is.
-    ABSOLUTE_VALUE("|x|", "absolute value", KeyRole.FUNCTION, insert = "abs("),
+    // **The caption is the insert now, spelled in full.** The engine registers `arcsin` as an alias
+    // of `asin` (and its three siblings likewise), so the monitor carries the word under the finger
+    // and the table answers to both names as one entry. **`KeypadTest` holding every insert distinct**
+    // is still what stops a second key taking another's function over.
+    ARCSINE("arcsin", "inverse sine", KeyRole.FUNCTION, insert = "arcsin("),
+    ARCCOSINE("arccos", "inverse cosine", KeyRole.FUNCTION, insert = "arccos("),
+    ARCTANGENT("arctan", "inverse tangent", KeyRole.FUNCTION, insert = "arctan("),
+    ARCCOTANGENT("arccot", "inverse cotangent", KeyRole.FUNCTION, insert = "arccot("),
+    // **`|`, the pipe as drawn.** `Parser.parsePrimary` reads `|expr|` as `abs(expr)` and the
+    // tokenizer scans `|` as its own token, so the pipe both opens and closes: an open pipe takes
+    // no multiply in front of the next value, a closed one ends a value and does — that distinction
+    // is `KeyInsert`'s, keyed on the pipe count, because the glyph alone cannot say which it is.
+    ABSOLUTE_VALUE("|x|", "absolute value", KeyRole.FUNCTION, insert = "|"),
 
     // **The restored key, and the first cell of the row that makes both layers four tall.**
-    // `logb(value, base)` is the engine's own two-argument form, so `logb(1024, 2)` is `10` and the
-    // caption is not a claim the key cannot keep. **`log` and `log_b` are told apart by their captions
-    // and their inserts alone**, and `KeypadTest`'s "no two keys insert the same text" is what holds
-    // them apart — they once both inserted `log(` and the design system's captions agreed throughout.
-    LOG_BASE("log_b", "logarithm to a chosen base", KeyRole.FUNCTION, insert = "logb("),
+    // `log_b(value, base)` — the caption's own spelling, which the engine registers as an alias of
+    // its `logb` — so `log_b(1024, 2)` is `10` and the caption is not a claim the key cannot keep.
+    // **`log` and `log_b` are told apart by their captions and their inserts alone**, and
+    // `KeypadTest`'s "no two keys insert the same text" is what holds them apart — they once both
+    // inserted `log(` and the design system's captions agreed throughout.
+    LOG_BASE("log_b", "logarithm to a chosen base", KeyRole.FUNCTION, insert = "log_b("),
 
     // **The three cells the second layer was missing, and they are the inverse hyperbolics.**
     //
@@ -301,38 +297,38 @@ internal enum class CalculatorKey(
     // **`KeypadTest` now asks the engine about every key that opens a call**, because "the engine
     // registers all three" was otherwise a reading of `DefaultFunctions.kt` — and a design system and an
     // app can agree on a caption and an insert text the engine has never heard of.
-    ARCSINH("arcsinh", "inverse hyperbolic sine", KeyRole.FUNCTION, insert = "asinh("),
-    ARCCOSH("arccosh", "inverse hyperbolic cosine", KeyRole.FUNCTION, insert = "acosh("),
-    ARCTANH("arctanh", "inverse hyperbolic tangent", KeyRole.FUNCTION, insert = "atanh("),
+    ARCSINH("arcsinh", "inverse hyperbolic sine", KeyRole.FUNCTION, insert = "arcsinh("),
+    ARCCOSH("arccosh", "inverse hyperbolic cosine", KeyRole.FUNCTION, insert = "arccosh("),
+    ARCTANH("arctanh", "inverse hyperbolic tangent", KeyRole.FUNCTION, insert = "arctanh("),
 }
 
 /**
  * Whether this key begins an operand, which is what tells Task 6 whether an implicit `*` can be
  * needed in front of it.
  *
- * **Total over the enum, and every answer stated.** There is no third case to remember: **thirty-eight
- * of the fifty-one keys begin a value and thirteen continue or end one.**
+ * **Total over the enum, and every answer stated.** There is no third case to remember: **thirty-six
+ * of the fifty-one keys begin a value and fifteen continue or end one.**
  *
  * **The name is the rule: "this key starts a new value in the expression."** [SQUARE_ROOT] is the
  * case that proves it, because it is the key a text-derived rule gets right for the wrong reason.
- * `2` then `√` must compose to `2*sqrt(` and evaluate; had `beginsOperand` answered `false` the
- * insertion would be `2sqrt(`, and that does not evaluate at all — `Parser.parseBinary` returns its
+ * `2` then `√` must compose to `2*√(` and evaluate; had `beginsOperand` answered `false` the
+ * insertion would be `2√(`, and that does not evaluate at all — `Parser.parseBinary` returns its
  * left operand the moment `peek()` is not a `Token.Op`, so the parse stops on the `sqrt` identifier
- * and `parse` then throws "end of expression". **A rule may fail in one way and still be wrong**, so
- * "it ends in `(`" is not the question; "does it open a value" is.
+ * the tokenizer reads out of `√` and `parse` then throws "end of expression". **A rule may fail in
+ * one way and still be wrong**, so "it ends in `(`" is not the question; "does it open a value" is.
  *
  * **A text-derived rule cannot produce this split, and the numbers are measured rather than
  * argued.** `insert.isNotEmpty() && !insert.endsWith("(")` answers `false` for every one of the
- * twenty-four keys whose insert ends in `(` — [SINE], [SQUARE_ROOT], [OPEN_PAREN] and the rest — and
- * **all twenty-four begin an operand, so it is wrong about every one of them** rather than right about
- * some and wrong about others. It answers `true` for [POWER] and [RECIPROCAL], and both of those
- * continue the term to their left. **Eighteen keys right and thirty-three wrong over the fifty-one;
- * fourteen right and thirty-three wrong over the forty-seven that insert anything at all**, which is
- * the denominator that matters because a key with no insert never reaches the rule. **Both figures
- * move every time a function key is added**, which is why they live in this file beside the `when`
- * they describe rather than in the report that measured them — **[LOG_BASE] is the fourth key that
- * moved them, inserting `logb(` like any other call and so joining the twenty-four rather than the
- * eighteen.**
+ * twenty-one keys whose insert ends in `(` — [SINE], [SQUARE_ROOT], [OPEN_PAREN] and the rest — and
+ * **all twenty-one begin an operand, so it is wrong about every one of them** rather than right about
+ * some and wrong about others. It answers `true` for [POWER], [RECIPROCAL], [POWER_TWO] and
+ * [FACTORIAL], and all of those continue the term to their left. **Nineteen keys right and thirty-two
+ * wrong over the fifty-one; fifteen right and thirty-two wrong over the forty-seven that insert
+ * anything at all**, which is the denominator that matters because a key with no insert never reaches
+ * the rule. **Both figures move every time a function key is added**, which is why they live in this
+ * file beside the `when` they describe rather than in the report that measured them — **[LOG_BASE]
+ * is the fourth key that moved them, inserting `log_b(` like any other call and so joining the
+ * twenty-one rather than the nineteen.**
  *
  * **The ten digits are derived from the label rather than listed**, so a digit cannot be left out
  * and a non-digit cannot be caught by a list that happens to be right today. The digits are the only
@@ -347,12 +343,13 @@ internal enum class CalculatorKey(
  * @see CalculatorKey.insert for the text these answers are *not* read from.
  */
 internal fun CalculatorKey.beginsOperand(): Boolean = when (this) {
-    // The value a user can start typing: a unary sign, the twenty-eight function keys that open a value
+    // The value a user can start typing: a unary sign, the twenty-six function keys that open a value
     // of their own, and the bracket that opens an argument list of the user's own. **The second layer
     // is all of them** — `cot(` through `arctanh(` all open a value, which is what a second table of
-    // function keys rather than of operators would be, and `abs(` is the interesting one because its
-    // *caption* is `|x|`: the pipe looks like a character that ends a value and the insert is a call
-    // that opens one, so the rule reads the insert and is right. **`logb(` is the other interesting
+    // function keys rather than of operators would be, and `|` is the interesting one because the
+    // pipe both opens a value and closes one: this branch answers for the opening, and the closing
+    // press is withheld its multiply in `KeyInsert` by the pipe count rather than here, because the
+    // key alone cannot say which of the two presses it is. **`log_b(` is the other interesting
     // one**: it is a two-argument call, so the rule has to be about the leading name and not about the
     // trailing bracket.
     CalculatorKey.CHANGE_SIGN,
@@ -362,8 +359,6 @@ internal fun CalculatorKey.beginsOperand(): Boolean = when (this) {
     CalculatorKey.LOG_BASE_TEN,
     CalculatorKey.NATURAL_LOG,
     CalculatorKey.SQUARE_ROOT,
-    CalculatorKey.POWER_TWO,
-    CalculatorKey.FACTORIAL,
     CalculatorKey.PI,
     CalculatorKey.EULER,
     CalculatorKey.TEN_TO_THE_X,
@@ -411,6 +406,13 @@ internal fun CalculatorKey.beginsOperand(): Boolean = when (this) {
     CalculatorKey.DIVIDE,
     CalculatorKey.PERCENT,
     CalculatorKey.POWER,
+    // **`POWER_TWO` and `FACTORIAL` are here because they are postfixes, as drawn.** `5²` and `5!`
+    // continue the term already ending at the caret — `2+3` then `x²` is `2+3²`, squaring the `3` —
+    // exactly as `PERCENT` does, and a `true` here would compose `5*²`, which the engine cannot read
+    // at all. They insert the engine's own postfix glyphs rather than opening a `square(`/`factorial(`
+    // call whose name the monitor then spelled back at the person who pressed the glyph.
+    CalculatorKey.POWER_TWO,
+    CalculatorKey.FACTORIAL,
     CalculatorKey.RECIPROCAL,
     CalculatorKey.CLOSE_PAREN,
     CalculatorKey.EQUALS,
